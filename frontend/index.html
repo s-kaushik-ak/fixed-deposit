@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Fixed Deposit Reconciliation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #19332b;
+      background: #f2f2e9;
+      --ink: #19332b;
+      --muted: #53655e;
+      --line: #dfe5d9;
+      --green: #1c5846;
+      --paper: #fffefa;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1180px, calc(100% - 80px)); margin-inline: auto; }
+    :focus-visible { outline: 3px solid #53896d; outline-offset: 4px; }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: wait; }
+    .site-header { background: #102b23; color: #f8f9ee; }
+    .masthead { min-height: 69px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 650; letter-spacing: .015em; }
+    .monogram {
+      display: grid; place-items: center; width: 33px; height: 33px;
+      border: 1px solid #c4d8ab; border-radius: 50% 50% 8px 8px;
+      color: #deedc5; font: 1.16rem Georgia, serif;
+    }
+    .environment { color: #cae0d0; font-size: .8rem; text-align: right; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      color: #fffdf1; background: #17392d; border-bottom: 1px solid #24463a;
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+    .hero::before {
+      left: 27%;
+      background: url("banking-hall.webp") 62% 50% / cover no-repeat;
+    }
+    .hero::after {
+      background: linear-gradient(90deg, #17392d 5%, #17392d 27%, #17392df5 36%, #17392d81 58%, #17392d08 85%);
+    }
+    .intro { padding-block: 47px 51px; }
+    h1, h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+    h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .96; letter-spacing: -.06em; }
+    h1 em { display: block; color: #d8efbe; font-weight: 400; }
+    .intro p { max-width: 350px; margin: 18px 0 0; color: #e1eee4; line-height: 1.55; }
+    .workspace {
+      padding-block: 26px 46px;
+      display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
+      gap: 22px; align-items: start;
+    }
+    .panel {
+      min-width: 0; border: 1px solid var(--line); border-radius: 20px;
+      background: var(--paper); box-shadow: 0 8px 24px #19332b09;
+    }
+    .composer { padding: 25px; }
+    label { display: block; margin-bottom: 12px; font-weight: 750; }
+    .prompt {
+      overflow: hidden; border: 1px solid #bdcdbf; border-radius: 13px;
+      background: #fff; transition: border-color .2s, box-shadow .2s;
+    }
+    .prompt:focus-within { border-color: #53896d; box-shadow: 0 0 0 3px #53896d28; }
+    textarea {
+      display: block; width: 100%; min-height: 96px; resize: vertical;
+      border: 0; padding: 13px 14px; color: var(--ink); background: transparent; line-height: 1.5;
+    }
+    textarea:focus-visible { outline: 0; }
+    textarea::placeholder { color: var(--muted); opacity: 1; }
+    .prompt-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; padding: 8px;
+    }
+    .key-hint { margin-inline: 6px; color: var(--muted); font-size: .75rem; }
+    .submit {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 44px; padding: 9px 13px; border: 0; border-radius: 8px;
+      background: var(--green); color: #fff; font-size: .89rem; font-weight: 700;
+    }
+    .submit::after { content: "\2197"; font-size: 1.05rem; }
+    .submit:disabled { opacity: .72; }
+    .submit:disabled::after { content: none; }
+    .submit:hover:not(:disabled) { background: #104033; }
+    .examples { margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .examples h2 {
+      margin-bottom: 8px; color: var(--muted); font: 700 .77rem "Segoe UI", system-ui, sans-serif;
+      letter-spacing: .055em; text-transform: uppercase;
+    }
+    .example-list { display: grid; gap: 5px; }
+    .example {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      width: 100%; min-height: 42px; padding: 7px 10px; border: 1px solid transparent;
+      border-radius: 8px; text-align: left; background: #f2f5ee; color: var(--ink); font-size: .85rem;
+    }
+    .example::after { content: "\2192"; color: var(--green); }
+    .example:hover:not(:disabled) { border-color: #a4bba8; background: #e8f0e4; }
+    .example:disabled { opacity: .65; }
+    .result { overflow: hidden; }
+    .report-title {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 19px 24px; border-bottom: 1px solid var(--line);
+    }
+    .report-title h2 { font-size: 1.75rem; letter-spacing: -.04em; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 99px; background: #e7f1e7; color: #285244;
+      padding: 5px 10px; font-size: .75rem; font-weight: 700;
+    }
+    .badge::before { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+    .badge.review { background: #fbefda; color: #744b15; }
+    .report-body { padding: 24px; }
+    .notice {
+      display: grid; justify-items: center; align-content: center; gap: 13px;
+      min-height: 233px; padding: 20px; border: 1px dashed #c8d6c8; border-radius: 13px;
+      background: #f8faf5; color: var(--muted); text-align: center; font-size: .94rem; line-height: 1.55;
+    }
+    .notice::before {
+      content: "\2261"; display: grid; place-items: center;
+      width: 42px; height: 42px; border-radius: 12px;
+      color: #356453; background: #e6eee2; font-size: 1.6rem; line-height: 1;
+    }
+    .notice.error { color: #842d30; background: #fcf5f3; border-color: #eacac8; }
+    .notice.error::before { content: "!"; background: #f4e1df; color: #842d30; }
+    .notice.loading::before {
+      content: ""; border: 2px solid #d1e0d2; border-top-color: #356453;
+      width: 26px; height: 26px; border-radius: 50%; background: transparent;
+      animation: spin .85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      margin: 0 0 17px;
+    }
+    .metric {
+      min-width: 0; border: 1px solid #dbe6d8; background: #edf4e9;
+      border-radius: 12px; padding: 12px 11px;
+    }
+    .metric.discrepancy { border-color: #efdbb8; background: #fcf3e5; }
+    .metric dt { margin: 0 0 5px; color: var(--muted); font-size: .76rem; }
+    .metric dd {
+      margin: 0; color: var(--ink); font-weight: 750; font-size: 1.05rem;
+      font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+    }
+    .metric.discrepancy dd { color: #754b16; }
+    .verified {
+      margin: 0; font: inherit; font-size: .93rem; line-height: 1.65;
+      white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .focused { font-size: 1rem; }
+    .report-details summary { cursor: pointer; color: var(--green); font-size: .91rem; font-weight: 700; }
+    .report-details summary:not([hidden]) { margin-block: 16px 10px; }
+    .source {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; padding: 8px 11px;
+      border: 1px solid #d6e3d4; border-radius: 8px; background: #f2f6ee; color: var(--green);
+      font-size: .85rem; font-weight: 700; text-decoration: none;
+    }
+    .source::after { content: "\2197"; }
+    .source:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 850px) {
+      .wrap { width: calc(100% - 40px); }
+      .workspace { grid-template-columns: minmax(0, 1fr); gap: 15px; padding-top: 18px; }
+      .notice { min-height: 135px; }
+    }
+    @media (max-width: 530px) {
+      .wrap { width: calc(100% - 28px); }
+      .intro { padding-block: 32px 37px; }
+      .hero::before { left: 9%; }
+      .hero::after { background: linear-gradient(90deg, #17392d 12%, #17392deb 55%, #17392d75 100%); }
+      .composer, .report-title, .report-body { padding: 16px; }
+      .key-hint { display: none; }
+      .prompt-actions { justify-content: flex-end; }
+      .metrics { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="masthead wrap">
+      <div class="brand"><span class="monogram" aria-hidden="true">A</span>Aster Demo Bank</div>
+      <span class="environment">Fictional training demo</span>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="intro wrap">
+      <h1 id="page-title">Fixed deposit <em>assistant</em></h1>
+      <p>Look up a product rule, check a certificate, or find out why a maturity payout changed.</p>
+    </div>
+  </section>
+
+  <main class="workspace wrap">
+    <form class="panel composer" id="reconciliation-form">
+      <label for="question">Your question</label>
+      <div class="prompt">
+        <textarea id="question" name="message" maxlength="500" required placeholder="Ask about a payout, a rate, or a product rule"></textarea>
+        <div class="prompt-actions">
+          <span class="key-hint">Ctrl / &#8984; + Enter to send</span>
+          <button class="submit" id="submit" type="submit">Ask assistant</button>
+        </div>
+      </div>
+      <div class="examples">
+        <h2>Example questions</h2>
+        <div class="example-list">
+          <button class="example" type="button" data-question="What are the available FDs?">What are the available FDs?</button>
+          <button class="example" type="button" data-question="How is interest compounded for FD-REGULAR opened on 2025-01-01?">How does quarterly compounding work?</button>
+          <button class="example" type="button" data-question="Why did FD-DEMO-002 pay less than expected?">Why did FD-DEMO-002 pay less?</button>
+        </div>
+      </div>
+    </form>
+
+    <section class="panel result" aria-labelledby="report-heading">
+      <div class="report-title">
+        <h2 id="report-heading">Answer</h2>
+        <span class="badge" id="badge" hidden></span>
+      </div>
+      <div class="report-body" aria-live="polite" aria-atomic="true">
+        <div class="notice" id="notice">Ask a question to see the answer here.</div>
+        <div id="report" hidden>
+          <pre class="verified focused" id="focused-answer" hidden></pre>
+          <details class="report-details" id="report-details" open>
+            <summary id="report-summary" hidden>Full reconciliation report</summary>
+            <dl class="metrics" id="metrics"></dl>
+            <pre class="verified" id="answer"></pre>
+          </details>
+          <a class="source" id="source" target="_blank" rel="noopener noreferrer" hidden>Open cited rule PDF</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector("#reconciliation-form");
+    const question = document.querySelector("#question");
+    const submit = document.querySelector("#submit");
+    const notice = document.querySelector("#notice");
+    const report = document.querySelector("#report");
+    const badge = document.querySelector("#badge");
+    const metrics = document.querySelector("#metrics");
+    const answer = document.querySelector("#answer");
+    const source = document.querySelector("#source");
+    const heading = document.querySelector("#report-heading");
+    const focusedAnswer = document.querySelector("#focused-answer");
+    const reportDetails = document.querySelector("#report-details");
+    const reportSummary = document.querySelector("#report-summary");
+
+
+    const examples = Array.from(form.querySelectorAll(".example"));
+
+    for (const example of examples) {
+      example.addEventListener("click", () => {
+        question.value = example.dataset.question;
+        question.focus();
+      });
+    }
+
+    question.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !submit.disabled) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    function deductionAnswer(questionText, fields, lines) {
+      const asksAboutDeductions = /\b(?:deduct(?:ion(?:s)?|ed)?|withheld|withholding|service charges?)\b/i.test(questionText);
+      const asksForReconciliation = /\b(?:reconcil\w*|shortfall|discrepanc\w*|full report|payout difference)\b/i.test(questionText)
+        || /\b(?:explain|calculate|compare)\b.*\b(?:payout|maturity)\b/i.test(questionText);
+      if (!asksAboutDeductions || asksForReconciliation) return null;
+
+      const certificate = fields.get("Certificate")?.split(" (")[0];
+      if (!certificate) return null;
+      const total = fields.get("Recorded deductions");
+      if (total && /(?:^|\s)0\.00$/.test(total)) {
+        return {text: certificate + " has no recorded deductions.", needsReview: false};
+      }
+      if (total) {
+        const entries = lines.filter((line) => line.startsWith("  - ")).map((line) => line.trim().slice(2));
+        const summary = entries.length === 1
+          ? certificate + " lists " + entries[0] + "."
+          : certificate + " has " + total + " in recorded deductions."
+            + (entries.length ? "\n" + entries.map((entry) => "- " + entry).join("\n") : "");
+        return {text: summary, needsReview: false};
+      }
+      if (lines.some((line) => /^Review required\. Missing:.*\bdeduction details\b/i.test(line))) {
+        return {text: "Deduction details are missing from certificate " + certificate + ".", needsReview: true};
+      }
+      return null;
+    }
+
+    function displayReport(data, questionText) {
+      const fields = new Map();
+      const lines = data.answer.split("\n");
+      for (const line of lines) {
+        const separator = line.indexOf(": ");
+        if (!line.startsWith(" ") && separator >= 0) {
+          fields.set(line.slice(0, separator), line.slice(separator + 2));
+        }
+      }
+
+      metrics.replaceChildren();
+      for (const [label, key] of [
+        ["Expected payout", "Expected net payout"],
+        ["Recorded payout", "Recorded payout"],
+        ["Difference", "Difference (expected minus recorded)"],
+      ]) {
+        const field = fields.get(key);
+        if (!field) continue;
+        const item = document.createElement("div");
+        item.className = "metric";
+        if (label === "Difference" && data.status === "review_required" && !/(?:^|\s)0\.00$/.test(field)) {
+          item.classList.add("discrepancy");
+        }
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const value = document.createElement("dd");
+        value.textContent = field;
+        item.append(term, value);
+        metrics.append(item);
+      }
+      metrics.hidden = !metrics.childElementCount;
+
+      const documentId = fields.get("Product rule")?.match(/^([A-Z0-9]+(?:-[A-Z0-9]+)*) \(/i)?.[1];
+      const page = fields.get("Original PDF pages used")?.match(/^\d+/)?.[0];
+      source.hidden = !documentId;
+      if (documentId) {
+        source.href = "/rules/" + encodeURIComponent(documentId) + (page ? "#page=" + page : "");
+      }
+
+      const focused = deductionAnswer(questionText, fields, lines);
+      const productRule = fields.has("Product rule") && !fields.has("Certificate");
+      let certificateHeading = null;
+      if (fields.has("Certificate source")) {
+        const principal = fields.has("Principal amount");
+        const rate = fields.has("Annual interest rate");
+        certificateHeading = principal && rate ? "Certificate details"
+          : principal ? "Certificate principal" : "Certificate interest rate";
+      }
+      heading.textContent = focused ? "Deductions"
+        : productRule ? "Product rule"
+        : certificateHeading || (fields.has("Certificates listed") ? "Available demo certificates"
+          : fields.has("Products listed") ? "Available FD products"
+          : fields.has("Certificate") ? "Reconciliation report" : "Answer");
+      focusedAnswer.textContent = focused?.text ?? "";
+      focusedAnswer.hidden = !focused;
+      reportSummary.hidden = !focused;
+      reportDetails.open = !focused;
+      answer.textContent = data.answer;
+      const needsReview = focused ? focused.needsReview : data.status === "review_required";
+      badge.classList.toggle("review", needsReview);
+      badge.textContent = needsReview ? "Review required" : "Complete";
+      badge.hidden = Boolean(focused && !needsReview);
+      report.hidden = false;
+      notice.textContent = "";
+      notice.hidden = true;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = question.value.trim();
+      if (!message || submit.disabled) return;
+      submit.disabled = true;
+      question.readOnly = true;
+      for (const example of examples) example.disabled = true;
+      heading.textContent = "Answer";
+      badge.hidden = true;
+      report.hidden = true;
+      notice.hidden = false;
+      notice.classList.remove("error");
+      notice.classList.add("loading");
+      notice.textContent = "Looking up information for your question...";
+      submit.textContent = "Working...";
+
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({message}),
+        });
+        const data = await response.json();
+        if (!response.ok || typeof data.answer !== "string") {
+          throw new Error(typeof data.detail === "string" ? data.detail : "The service could not return a report.");
+        }
+        displayReport(data, message);
+      } catch (error) {
+        notice.classList.add("error");
+        notice.textContent = error instanceof Error ? error.message : "Could not reach the reconciliation service.";
+      } finally {
+        submit.disabled = false;
+        question.readOnly = false;
+        notice.classList.remove("loading");
+        for (const example of examples) example.disabled = false;
+        submit.textContent = "Ask assistant";
+      }
+    });
+  </script>
+</body>
+</html>

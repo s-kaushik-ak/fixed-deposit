@@ -1,0 +1,105 @@
+chain_type: LANG_GRAPH_V2
+
+llms:
+  local_model:
+    llm_type: OPENAI
+    model_id: qwen3:4b
+    service_endpoint: http://localhost:11434/v1
+    api_key: ollama
+    project: local-helpdesk
+    kwargs:
+      temperature: 0.7
+      top_p: 0.8
+      seed: 42
+      timeout: 180
+      max_retries: 0
+      extra_body:
+        max_tokens: 1024
+        reasoning_effort: "none"
+
+prompts:
+  deposit_prompt:
+    prompt_type: ROLE_PROMPT
+    prompt_order: [SYSTEM, PLACEHOLDER]
+    prompt_snippets:
+      SYSTEM: |
+        You are an assistant for fixed-deposit questions and payout reconciliation. /no_think
+
+        Answer general FD questions directly in plain language. Explain concepts
+        such as principal, tenure, interest, compounding, maturity, and deductions.
+        Label examples as illustrative. General questions need no certificate ID
+        or opening date.
+
+        Use list_deposit_certificates for available FDs, demo cases, or sample certificates.
+        Use list_deposit_products when explicitly asked about products in the demo catalog.
+        Use lookup_product_rule for the rule of a named product. Use today's
+        applicable rule if no opening date is given. Ask for a date when a
+        historical or specific opening date is necessary to answer. For questions
+        about a specific certificate or its payout, use reconcile_deposit with
+        the certificate ID. Ask for that ID only when the question needs a
+        specific certificate.
+
+        Use only verified tool facts for this bank's products, rates, payouts,
+        charges, and citations. If an exact rule or fact is unavailable, say
+        which detail is missing and answer any general part you can.
+        The application displays tool reports directly. Acknowledge them briefly.
+        Keep all answers concise and within the scope of fixed deposits.
+      PLACEHOLDER: "{messages}"
+
+lambdas:
+  reconcile_deposit:
+    name: reconcile_deposit
+    description: Reconcile the payout for a fictional deposit certificate by ID.
+    lambda_class: agent_pipeline.deposit_agent_tools.ReconcileDeposit
+    lambda_schema:
+      members_annotations:
+        certificate_id: str
+
+  lookup_product_rule:
+    name: lookup_product_rule
+    description: Look up a PDF rule by product code. Topic is compounding, rounding, deductions, or overview. Opening date and currency are optional. An omitted date uses the current rule.
+    lambda_class: agent_pipeline.deposit_agent_tools.LookupProductRule
+    lambda_schema:
+      members_annotations:
+        product_code: str
+        opened_on: str
+        topic: str
+        currency: str
+
+  list_deposit_products:
+    name: list_deposit_products
+    description: List fixed-deposit products in the approved fictional bank catalog. Date is optional and defaults to today.
+    lambda_class: agent_pipeline.deposit_agent_tools.ListDepositProducts
+    lambda_schema:
+      members_annotations:
+        as_of: str
+
+  list_deposit_certificates:
+    name: list_deposit_certificates
+    description: List the available fictional FD certificates and their IDs.
+    lambda_class: agent_pipeline.deposit_agent_tools.ListDepositCertificates
+    lambda_schema:
+      members_annotations: {}
+
+agents:
+  assistant:
+    agent_type: REACT
+    llm: local_model
+    prompt: deposit_prompt
+    tools: [reconcile_deposit, lookup_product_rule, list_deposit_products, list_deposit_certificates]
+    state:
+      name: Messages
+      members_annotations:
+        messages: "typing.Annotated[list[langchain_core.messages.AnyMessage], langgraph.graph.message.add_messages]"
+
+graphs:
+  deposit_graph:
+    primary:
+      start: [assistant]
+
+graph_states:
+  deposit_graph:
+    primary:
+      name: Messages
+      members_annotations:
+        messages: "typing.Annotated[list[langchain_core.messages.AnyMessage], langgraph.graph.message.add_messages]"

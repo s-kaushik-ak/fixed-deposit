@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2280 >>
+stream
+0.06 0.16 0.24 rg 0 656 595 186 re f
+BT /F2 11 Tf 0.63 0.80 0.88 rg 54 791 Td (ASTER DEMO BANK) Tj ET
+BT /F2 31 Tf 1 1 1 rg 54 744 Td (Regular Fixed Deposit) Tj ET
+BT /F1 19 Tf 1 1 1 rg 54 711 Td (Maturity and payout rules) Tj ET
+BT /F1 10 Tf 0.81 0.88 0.92 rg 54 680 Td (FD-RULES-2025  |  EFFECTIVE 2025-01-01  |  FICTIONAL TRAINING DOCUMENT) Tj ET
+BT /F2 14 Tf 0.13 0.20 0.28 rg 54 612 Td (1. Applicability) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 588 Td (Apply this rule to INR deposits with product code FD-REGULAR and opening dates) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 572 Td (from 2025-01-01 onward. Use the principal, nominal annual interest rate and) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 556 Td (tenure recorded on the certificate.) Tj ET
+BT /F2 14 Tf 0.13 0.20 0.28 rg 54 510 Td (2.1 Quarterly compounding) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 486 Td (Divide the nominal annual rate by four to obtain the quarterly rate. Apply that) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 470 Td (rate once per complete three-month period. This rule covers tenures in whole) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 454 Td (quarters. If the tenure includes a partial quarter, obtain an applicable rule) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 438 Td (before calculating maturity.) Tj ET
+BT /F2 14 Tf 0.13 0.20 0.28 rg 54 392 Td (2.2 Gross maturity, deductions and payout) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 368 Td (Gross maturity is principal multiplied by \(1 + quarterly rate\) raised to the) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 352 Td (number of quarters. Round gross maturity to two decimal places using half-up) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 336 Td (rounding. Subtract recorded deductions from rounded gross maturity to obtain) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 320 Td (expected net maturity. An empty deduction list means zero recorded deductions. If) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 304 Td (deduction details are missing, confirm them before comparing net maturity with) Tj ET
+BT /F1 11 Tf 0.13 0.20 0.28 rg 54 288 Td (the recorded payout.) Tj ET
+0.75 0.80 0.83 RG 54 76 m 541 76 l S
+BT /F1 9 Tf 0.13 0.20 0.28 rg 54 54 Td (Aster Demo Bank  |  Fixed-deposit product rules) Tj ET
+BT /F1 9 Tf 0.13 0.20 0.28 rg 486 54 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2728
+%%EOF

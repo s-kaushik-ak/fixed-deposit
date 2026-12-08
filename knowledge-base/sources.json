@@ -1,0 +1,26 @@
+[
+  {
+    "document_id": "FD-RULES-2025",
+    "filename": "fd-regular-2025.pdf",
+    "title": "Regular Fixed Deposit - Maturity and payout rules",
+    "issuer": "Aster Demo Bank",
+    "source_reference": "knowledge-base/fd-regular-2025.pdf#page=1",
+    "category": "FIXED_DEPOSIT",
+    "product_code": "FD-REGULAR",
+    "product_name": "Regular Fixed Deposit",
+    "currency": "INR",
+    "effective_from": "2025-01-01",
+    "effective_to": null,
+    "version": "2025",
+    "file_hash": "063df52fb23210df3b1194bbb45f45a3ba712d01b6f775cd59632a8a82455254",
+    "approval_status": "APPROVED",
+    "ingestion_hold": false,
+    "retained_pdf_pages": [
+      1
+    ],
+    "specialist_review_required_for": [
+      "Partial compounding period"
+    ]   
+    
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "certificate_id": "FD-DEMO-001",
+  "product_code": "FD-REGULAR",
+  "opened_on": "2025-01-01",
+  "currency": "INR",
+  "principal": "10000.00",
+  "annual_rate_percent": "8.00",
+  "tenure_months": 12,
+  "compounding_frequency": "quarterly",
+  "deductions": [
+    {
+      "label": "Service Charges",
+      "amount": "24.32"
+    }
+  ],
+  "recorded_payout": "10800.00",
+  "issuer": "Aster Demo Bank",
+  "fictional": true
+}
